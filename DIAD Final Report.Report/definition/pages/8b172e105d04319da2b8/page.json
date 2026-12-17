@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "8b172e105d04319da2b8",
+  "displayName": "Duplicate of By Manufacturer",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterd3b21e09dfa375e65f7d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Geography"
+              }
+            },
+            "Property": "Country"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "30b4fc30a321e3ebe79d",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filterd3b21e09dfa375e65f7d",
+        "boundFilter": "Filterd3b21e09dfa375e65f7d",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Geography"
+              }
+            },
+            "Property": "Country"
+          }
+        }
+      }
+    ],
+    "acceptsFilterContext": "None"
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Charles Demo.jpg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Charles_Demo6061254270021832.jpg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "9347c4b156db0b4b525c",
+      "target": "99347e66422264ee0edd",
+      "type": "DataFilter"
+    },
+    {
+      "source": "972a449d77171a265b82",
+      "target": "99347e66422264ee0edd",
+      "type": "DataFilter"
+    },
+    {
+      "source": "972a449d77171a265b82",
+      "target": "9347c4b156db0b4b525c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "99347e66422264ee0edd",
+      "target": "9347c4b156db0b4b525c",
+      "type": "DataFilter"
+    }
+  ]
+}

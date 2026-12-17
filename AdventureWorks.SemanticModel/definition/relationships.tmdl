@@ -1,0 +1,31 @@
+relationship a63bf279-0b89-47c1-8993-cb68aed4ef60
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Product.SellStartDate
+	toColumn: LocalDateTable_47bd110d-fa67-421a-a428-d70864605ff5.Date
+
+relationship 4fc68153-758f-4e56-87b3-993cfadb97cd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Product.SellEndDate
+	toColumn: LocalDateTable_1d2d970f-17f5-434c-a5f3-0a50daa9e151.Date
+
+relationship 70aeb2b3-f0c6-4f28-b0f5-6bb7692e5ba4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Product.DiscontinuedDate
+	toColumn: LocalDateTable_46edbfe9-5b41-4c18-93a5-85a8cf310996.Date
+
+relationship 279ed303-f510-43f0-9399-8995e576457c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Product.ModifiedDate
+	toColumn: LocalDateTable_1a426cfe-80b4-439c-8489-e02ab4b4bc78.Date
+
+relationship 33d609a8-6b17-412c-b74c-3e9a7f1d514d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: SalesOrderDetail.ModifiedDate
+	toColumn: LocalDateTable_9036c66c-f8d4-4a0a-9cb8-5a3f72a55ee1.Date
+
+relationship 822e6623-cfe2-4bc5-a6c0-905358c70af1
+	fromColumn: SalesOrderDetail.ProductID
+	toColumn: Product.ProductID
+
+	annotation PBI_IsFromSource = FS
+

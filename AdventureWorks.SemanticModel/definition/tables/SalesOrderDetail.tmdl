@@ -1,0 +1,112 @@
+table SalesOrderDetail
+	lineageTag: 12db4fda-d81d-4d54-bc34-89ec4a665e00
+
+	measure 'Total Sales' = sum(SalesOrderDetail[Revenue])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 844a070e-7ef2-4c42-a992-8c79ada6b350
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column SalesOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e9656be-9c14-4e49-bf3d-62c5e7d99bf8
+		summarizeBy: count
+		sourceColumn: SalesOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderDetailID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4877b328-9e37-4e79-96d6-0678c1a6bd56
+		summarizeBy: count
+		sourceColumn: SalesOrderDetailID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 22cf65ee-15e4-4b1f-8a3d-ee8c71e3056e
+		summarizeBy: sum
+		sourceColumn: OrderQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: a40f67fe-c149-4ea9-b286-8dfbafd9291f
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: f0528b39-3248-4408-9f20-fb80d598dd88
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column UnitPriceDiscount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 3e3a3023-9f8d-448a-9a19-d8b88b4b1c6d
+		summarizeBy: sum
+		sourceColumn: UnitPriceDiscount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column LineTotal
+		dataType: double
+		lineageTag: 56270774-ec07-4449-ba61-644fe645b722
+		summarizeBy: sum
+		sourceColumn: LineTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3dd0a58d-fe02-4a8e-9993-a5b1a4fb1088
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		variation Variation
+			isDefault
+			relationship: 33d609a8-6b17-412c-b74c-3e9a7f1d514d
+			defaultHierarchy: LocalDateTable_9036c66c-f8d4-4a0a-9cb8-5a3f72a55ee1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue = SalesOrderDetail[OrderQty] * SalesOrderDetail[UnitPrice]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: bb3c6c16-75b2-4fe2-b80f-2e82a9ff19e2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition SalesOrderDetail = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("jdobbins-az-sql.database.windows.net", "adventureworks"),
+				  #"Navigation 1" = Source{[Schema = "SalesLT", Item = "SalesOrderDetail"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"SalesLT.Product", "SalesLT.SalesOrderHeader", "rowguid"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+
