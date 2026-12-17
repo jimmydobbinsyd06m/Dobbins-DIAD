@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "ReportSection227c04c41640dda6239c",
-  "displayName": "By Manufacturer",
+  "displayName": "By Manufacturer - Overview",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
